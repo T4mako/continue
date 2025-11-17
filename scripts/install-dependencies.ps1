@@ -74,20 +74,20 @@ if (($null -eq $node)) {
 }
 
 Write-Host "`nInstalling root-level dependencies..." -ForegroundColor White
-npm install
+npm install --registry=https://registry.npmmirror.com
 
 Write-Host "`nBuilding packages (fetch, openai-adapters, config-yaml)..." -ForegroundColor White
 node ./scripts/build-packages.js
 
 Write-Host "`nInstalling Core extension dependencies..." -ForegroundColor White
 Push-Location core
-npm install
+npm install --registry=https://registry.npmmirror.com
 npm link
 Pop-Location
 
 Write-Output "`nInstalling GUI extension dependencies..." -ForegroundColor White
 Push-Location gui
-npm install
+npm install --registry=https://registry.npmmirror.com
 npm link @continuedev/core
 npm run build
 Pop-Location
@@ -97,7 +97,7 @@ Write-Output "`nInstalling VSCode extension dependencies..." -ForegroundColor Wh
 Push-Location extensions/vscode
 
 # This does way too many things inline but is the common denominator between many of the scripts
-npm install
+npm install --registry=https://registry.npmmirror.com
 npm link @continuedev/core
 npm run prepackage
 npm run package
@@ -108,7 +108,7 @@ Pop-Location
 Write-Output "`nInstalling binary dependencies..." -ForegroundColor White
 Push-Location binary
 
-npm install
+npm install --registry=https://registry.npmmirror.com
 npm run build
 
 Pop-Location
@@ -116,6 +116,6 @@ Pop-Location
 Write-Output "`nInstalling docs dependencies..." -ForegroundColor White
 Push-Location docs
 
-npm install
+npm install --registry=https://registry.npmmirror.com
 
 Pop-Location
