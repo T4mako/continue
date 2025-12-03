@@ -2133,6 +2133,16 @@ export const models: { [key: string]: ModelPackage } = {
     providerOptions: [],
     isOpenSource: false,
   },
+  indusgptModel: {
+    title: "IndusGpt Model",
+    description: "IndusGpt internal AI model",
+    params: {
+      model: "indusgpt-model",
+      contextLength: 8192,
+      title: "IndusGpt Model",
+    },
+    isOpenSource: false,
+  },
 
   // CometAPI Models
 

@@ -1121,4 +1121,41 @@ To get started, [register](https://dataplatform.cloud.ibm.com/registration/stepo
     ],
     apiKeyUrl: "https://api.router.tetrate.ai/",
   },
+  indusgpt: {
+    title: "IndusGpt",
+    provider: "indusgpt",
+    // icon: "openai.png", // TODO: 替换为 IndusGpt 品牌图标
+    description: "Use IndusGpt API for internal AI models",
+    longDescription:
+      "IndusGpt provides access to internal custom AI models. Requires an API key",
+    tags: [ModelProviderTags.RequiresApiKey],
+    collectInputFor: [
+      // {
+      //   inputType: "text",
+      //   key: "apiBase",
+      //   label: "API Base",
+      //   placeholder: "e.g. http://frp.jmdyz.top:5000/api",
+      //   required: true,
+      // },
+      {
+        inputType: "text",
+        key: "apiKey",
+        label: "API Key",
+        placeholder: "Enter your IndusGpt API key",
+        required: true,
+      },
+      ...completionParamsInputsConfigs,
+    ],
+    packages: [
+      models.indusgptModel,
+      {
+        ...models.AUTODETECT,
+        params: {
+          ...models.AUTODETECT.params,
+          title: "IndusGpt",
+        },
+      },
+    ],
+    apiKeyUrl: "https://indusgpt.com/",
+  },
 };

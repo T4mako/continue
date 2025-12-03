@@ -11,28 +11,29 @@
       "request": "launch",
       "cwd": "${workspaceFolder}/extensions/vscode",
       "args": [
-        // Pass a directory to manually test in
-        "${workspaceFolder}/manual-testing-sandbox",
-        "${workspaceFolder}/manual-testing-sandbox/test.js",
-        "--extensionDevelopmentPath=${workspaceFolder}/extensions/vscode"
+        "--extensionDevelopmentPath=${workspaceFolder}/extensions/vscode",
+        "${workspaceFolder}/manual-testing-sandbox"
       ],
       "pauseForSourceMap": false,
-      "outFiles": ["${workspaceFolder}/extensions/vscode/out/extension.js"],
+      "outFiles": [
+        "${workspaceFolder}/extensions/vscode/out/extension.js"
+      ],
       "preLaunchTask": "vscode-extension:build-with-packages",
       "env": {
-        // "CONTROL_PLANE_ENV": "local",
         "CONTINUE_GLOBAL_DIR": "${workspaceFolder}/extensions/.continue-debug"
-        // "staging" for the preview deployment	        "CONTINUE_GLOBAL_DIR": "${workspaceFolder}/extensions/.continue-debug"
-        // "local" for entirely local development of control plane/proxy
       }
     },
     {
       "type": "node",
       "request": "launch",
       "name": "Core Binary",
-      "skipFiles": ["<node_internals>/**"],
+      "skipFiles": [
+        "<node_internals>/**"
+      ],
       "program": "${workspaceFolder}/binary/out/index.js",
-      "outFiles": ["${workspaceFolder}/binary/out/**/*.js"],
+      "outFiles": [
+        "${workspaceFolder}/binary/out/**/*.js"
+      ],
       "sourceMaps": true,
       "smartStep": true,
       "internalConsoleOptions": "openOnSessionStart",
@@ -55,7 +56,6 @@
         "--config",
         "${workspaceRoot}/core/jest.config.js"
       ],
-
       "console": "integratedTerminal",
       "internalConsoleOptions": "neverOpen"
     },
@@ -138,7 +138,9 @@
       "request": "launch",
       "program": "${workspaceFolder}/extensions/cli/dist/cn.js",
       "args": [],
-      "runtimeArgs": ["--enable-source-maps"],
+      "runtimeArgs": [
+        "--enable-source-maps"
+      ],
       "env": {
         "NODE_ENV": "development"
         // "CONTINUE_API_BASE": "http://localhost:3001/",
@@ -147,9 +149,13 @@
       },
       "console": "integratedTerminal",
       "internalConsoleOptions": "neverOpen",
-      "skipFiles": ["<node_internals>/**"],
+      "skipFiles": [
+        "<node_internals>/**"
+      ],
       "sourceMaps": true,
-      "outFiles": ["${workspaceFolder}/extensions/cli/dist/**/*.js"],
+      "outFiles": [
+        "${workspaceFolder}/extensions/cli/dist/**/*.js"
+      ],
       "sourceMapPathOverrides": {
         "../src/*": "${workspaceFolder}/extensions/cli/src/*",
         "../../core/*": "${workspaceFolder}/core/*"
@@ -167,7 +173,9 @@
       "request": "launch",
       "program": "${workspaceFolder}/extensions/cli/dist/cn.js",
       "args": [],
-      "runtimeArgs": ["--enable-source-maps"],
+      "runtimeArgs": [
+        "--enable-source-maps"
+      ],
       "env": {
         "NODE_ENV": "development",
         "CONTINUE_USE_BEDROCK": "1"
@@ -177,9 +185,13 @@
       },
       "console": "integratedTerminal",
       "internalConsoleOptions": "neverOpen",
-      "skipFiles": ["<node_internals>/**"],
+      "skipFiles": [
+        "<node_internals>/**"
+      ],
       "sourceMaps": true,
-      "outFiles": ["${workspaceFolder}/extensions/cli/dist/**/*.js"],
+      "outFiles": [
+        "${workspaceFolder}/extensions/cli/dist/**/*.js"
+      ],
       "sourceMapPathOverrides": {
         "../src/*": "${workspaceFolder}/extensions/cli/src/*",
         "../../core/*": "${workspaceFolder}/core/*"
@@ -196,13 +208,18 @@
       "type": "node",
       "request": "launch",
       "program": "${workspaceFolder}/extensions/cli/node_modules/.bin/vitest",
-      "args": ["--run", "--no-cache"],
+      "args": [
+        "--run",
+        "--no-cache"
+      ],
       "env": {
         "NODE_ENV": "test"
       },
       "console": "integratedTerminal",
       "internalConsoleOptions": "neverOpen",
-      "skipFiles": ["<node_internals>/**"],
+      "skipFiles": [
+        "<node_internals>/**"
+      ],
       "sourceMaps": true,
       "resolveSourceMapLocations": [
         "${workspaceFolder}/**",
