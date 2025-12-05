@@ -1,0 +1,35 @@
+{
+  "models": [
+    {
+      "title": "IndusGpt",
+      "provider": "indusgpt",
+      "model": "indusgpt-model",
+      "apiBase": "http://frp.jmdyz.top:5000/api",
+      "apiKey": "sk-12345"
+    }
+  ],
+  "tabAutocompleteModel": {
+    "title": "IndusGpt",
+    "provider": "indusgpt",
+    "model": "indusgpt-model",
+    "apiBase": "http://frp.jmdyz.top:5000/api",
+    "apiKey": "sk-12345"
+  },
+  "embeddingsProvider": {
+    "provider": "transformers.js"
+  },
+  "contextProviders": [
+    {
+      "name": "diff"
+    },
+    {
+      "name": "open"
+    },
+    {
+      "name": "terminal"
+    },
+    {
+      "name": "codebase"
+    }
+  ]
+}
