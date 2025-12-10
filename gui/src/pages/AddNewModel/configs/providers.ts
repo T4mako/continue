@@ -1130,19 +1130,20 @@ To get started, [register](https://dataplatform.cloud.ibm.com/registration/stepo
       "IndusGpt provides access to internal custom AI models. Requires an API key",
     tags: [ModelProviderTags.RequiresApiKey],
     collectInputFor: [
-      // {
-      //   inputType: "text",
-      //   key: "apiBase",
-      //   label: "API Base",
-      //   placeholder: "e.g. http://frp.jmdyz.top:5000/api",
-      //   required: true,
-      // },
       {
         inputType: "text",
         key: "apiKey",
         label: "API Key",
         placeholder: "Enter your IndusGpt API key",
         required: true,
+      },
+      {
+        inputType: "text",
+        key: "apiBase",
+        label: "API Base URL",
+        placeholder: "Enter your IndusGpt API base URL",
+        required: true,
+        defaultValue: "http://frp.jmdyz.top:5000/api/chat/",
       },
       ...completionParamsInputsConfigs,
     ],
@@ -1156,6 +1157,6 @@ To get started, [register](https://dataplatform.cloud.ibm.com/registration/stepo
         },
       },
     ],
-    apiKeyUrl: "https://indusgpt.com/",
+    apiKeyUrl: "http://frp.jmdyz.top:5000/api/chat/",
   },
 };
