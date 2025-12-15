@@ -499,7 +499,8 @@ class IndusGpt extends BaseLLM {
   }
 
   private async processTextForDocx(content: string): Promise<any[] | null> {
-    const regex = /```(.*\.docx).*?\n[\s\S]*?```/gi;
+    // Modify regex to require newline before closing backticks to avoid partial matches on binary data
+    const regex = /```(.*\.docx).*?\n[\s\S]*?\n```/gi;
     let match;
     let lastIndex = 0;
     const parts: any[] = [];
