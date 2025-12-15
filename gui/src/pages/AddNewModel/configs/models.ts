@@ -2138,8 +2138,11 @@ export const models: { [key: string]: ModelPackage } = {
     description: "IndusGpt internal AI model",
     params: {
       model: "indusgpt-model",
-      contextLength: 8192,
+      contextLength: 400_000,
       title: "IndusGpt Model",
+      capabilities: {
+        uploadImage: true,
+      },
     },
     isOpenSource: false,
   },
