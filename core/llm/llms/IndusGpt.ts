@@ -367,27 +367,27 @@ async function extractDocxContent(
               });
 
               // 2. Write full content to file for debugging
-              if (html || Object.keys(mediaFiles).length > 0) {
-                const debugContent = {
-                  filePath,
-                  text: html, // Full HTML
-                  images: Object.keys(mediaFiles).map((name) => ({
-                    name,
-                    mime: mediaMimeTypes[name],
-                    size: mediaFiles[name].length,
-                    preview: DebugLogger.summarizeData(
-                      mediaFiles[name].toString("base64"),
-                    ),
-                  })),
-                  relationships: relMap,
-                };
+              // if (html || Object.keys(mediaFiles).length > 0) {
+              //   const debugContent = {
+              //     filePath,
+              //     text: html, // Full HTML
+              //     images: Object.keys(mediaFiles).map((name) => ({
+              //       name,
+              //       mime: mediaMimeTypes[name],
+              //       size: mediaFiles[name].length,
+              //       preview: DebugLogger.summarizeData(
+              //         mediaFiles[name].toString("base64"),
+              //       ),
+              //     })),
+              //     relationships: relMap,
+              //   };
 
-                DebugLogger.logToFile("docx_extract_result.json", debugContent)
-                  .then((p) =>
-                    console.log(`[IndusGpt] 完整解析结果已写入: ${p}`),
-                  )
-                  .catch((e) => console.error(e));
-              }
+              //   DebugLogger.logToFile("docx_extract_result.json", debugContent)
+              //     .then((p) =>
+              //       console.log(`[IndusGpt] 完整解析结果已写入: ${p}`),
+              //     )
+              //     .catch((e) => console.error(e));
+              // }
               // ========== 日志结束 ==========
 
               const resultImages = Object.keys(mediaFiles).map((name) => ({
@@ -645,7 +645,7 @@ class IndusGpt extends BaseLLM {
     // 打印完整的历史消息列表以供验证
     // Log Chat History (Meta only to console, full to file)
     DebugLogger.log("Chat History Meta", apiMessages);
-    DebugLogger.logToFile("chat_history.json", apiMessages);
+    // DebugLogger.logToFile("chat_history.json", apiMessages);
 
     // 构建请求 body
     const body = {
@@ -666,7 +666,7 @@ class IndusGpt extends BaseLLM {
 
     DebugLogger.log("Request Headers", headers);
     DebugLogger.log("Request Body Meta", body);
-    DebugLogger.logToFile("request_body.json", body);
+    // DebugLogger.logToFile("request_body.json", body);
 
     console.log("================ [IndusGpt] Request End =================");
 
